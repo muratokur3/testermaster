@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TesterMaster 🐾</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="floaters" aria-hidden="true"></div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-ico">🐾</span><span class="brand-txt">Tester<b>Master</b></span></div>
+    <div class="file doc-only" id="fileName"></div>
+    <span class="save-state doc-only" id="saveState"></span>
+    <div class="tools">
+      <button class="icon-btn doc-only" id="btnOpen" title="CSV aç" aria-label="CSV aç">📂</button>
+      <button class="icon-btn doc-only" id="btnSave" title="Kaydet (Ctrl+S)" aria-label="Kaydet">💾</button>
+      <button class="icon-btn doc-only" id="btnNextEmpty" title="Sıradaki test edilmemiş adım" aria-label="Sıradaki boş adım">🎯</button>
+      <button class="icon-btn" id="btnSound" title="Ses aç/kapat" aria-label="Ses">🔊</button>
+      <button class="icon-btn" id="btnMenu" title="Menü" aria-label="Menü">⋯</button>
+    </div>
+  </header>
+
+  <div class="progress doc-only">
+    <div class="segs" id="segs"></div>
+    <div class="progress-text" id="progressText"></div>
+  </div>
+
+  <section class="welcome" id="welcome">
+    <div class="welcome-cat cat-slot"></div>
+    <h1>Merhaba tatlı testçi! 💖</h1>
+    <p>Test CSV dosyanı aç ya da buraya sürükleyip bırak.</p>
+    <button class="btn big primary" id="wOpen">📂 CSV dosyası aç</button>
+    <button class="btn resume" id="wResume" hidden>💗 Kaldığın yerden devam et<small></small></button>
+    <div class="row">
+      <button class="btn ghost" id="wSample">🐱 Örnekle dene</button>
+      <button class="btn ghost" id="wHelp">📝 CSV formatı &amp; AI prompt</button>
+    </div>
+  </section>
+
+  <main class="main doc-only">
+    <aside class="timeline" aria-label="Adımlar"><ol id="tl"></ol></aside>
+    <div class="stage" id="stage">
+      <div class="stage-inner" id="stageInner">
+        <div class="mascot" id="mascot" data-state="idle" title="Miyav!">
+          <div class="cat-slot"></div>
+          <span class="paw l"></span><span class="paw r"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="actions doc-only">
+    <button class="nav" id="btnPrev" aria-label="Önceki adım">‹<small>Önceki</small></button>
+    <button class="act pass" id="btnPass"><span class="e">💚</span><span>Başarılı</span></button>
+    <button class="act fail" id="btnFail"><span class="e">💔</span><span>Başarısız</span></button>
+    <button class="act skip" id="btnSkip"><span class="e">🙈</span><span>Atla</span></button>
+    <button class="nav" id="btnNext" aria-label="Sonraki adım">›<small>Sonraki</small></button>
+  </footer>
+</div>
+
+<div class="menu" id="menu" hidden>
+  <button data-m="help">📝 CSV formatı &amp; AI prompt</button>
+  <button data-m="open" class="no-doc">📂 CSV aç</button>
+  <button data-m="download" class="doc-only">⬇️ Kopyasını indir</button>
+  <button data-m="sample">🐱 Örnek CSV indir</button>
+  <button data-m="clear" class="doc-only">🧹 Tüm sonuçları temizle</button>
+  <button data-m="close" class="doc-only">🚪 Dosyayı kapat</button>
+</div>
+
+<div class="overlay" id="help" hidden>
+  <div class="modal">
+    <button class="x" data-close aria-label="Kapat">✕</button>
+    <h2>📝 CSV formatı</h2>
+    <p>Her satır <b>bir test adımı</b>. İlk satır şu başlık satırı olmalı:</p>
+    <pre class="hdr">senaryo,adim,baslik,ne_yapilacak,veri,beklenen,beklenmeyen,durum,kritiklik,neden,tarih</pre>
+    <table class="fmt">
+      <tr><th>senaryo</th><td>Test senaryosunun adı. Aynı senaryonun adımları alt alta.</td></tr>
+      <tr><th>adim</th><td>Senaryo içindeki adım numarası (1, 2, 3…)</td></tr>
+      <tr><th>baslik</th><td>Adımın kısa başlığı</td></tr>
+      <tr><th>ne_yapilacak</th><td>Yapılacak eylem. Birden fazlaysa hücre içinde alt alta.</td></tr>
+      <tr><th>veri</th><td><code>Etiket=Değer | Etiket=Değer</code>. Her değere ayrı kopyala butonu çıkar.</td></tr>
+      <tr><th>beklenen</th><td>Doğru çalışırsa ne görülmeli</td></tr>
+      <tr><th>beklenmeyen</th><td>Hata sayılacak durumlar</td></tr>
+      <tr><th>durum</th><td><i>Uygulama doldurur:</i> basarili / basarisiz / atlandi</td></tr>
+      <tr><th>kritiklik</th><td><i>Uygulama doldurur:</i> dusuk / orta / yuksek / kritik</td></tr>
+      <tr><th>neden</th><td><i>Uygulama doldurur:</i> başarısız/atlandı notu</td></tr>
+      <tr><th>tarih</th><td><i>Uygulama doldurur:</i> işaretlenme zamanı</td></tr>
+    </table>
+    <p class="muted">Ayraç virgül veya noktalı virgül olabilir, dosya UTF-8 olmalı.</p>
+    <div class="row">
+      <button class="btn primary" id="copyPrompt">🤖 AI prompt'unu kopyala</button>
+      <button class="btn ghost" id="dlSample">⬇️ Örnek CSV indir</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="finish" hidden>
+  <div class="modal finish-modal">
+    <button class="x" data-close aria-label="Kapat">✕</button>
+    <div class="finish-cat cat-slot"></div>
+    <h2>Yaşasın, hepsi bitti! 🎉</h2>
+    <div class="stats" id="finishStats"></div>
+    <div id="finishFails"></div>
+    <div class="row">
+      <button class="btn primary" id="finishSave">💾 Kaydet</button>
+      <button class="btn ghost" data-close>Tamam 💖</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<input type="file" id="fileInput" accept=".csv,text/csv,text/plain" hidden>
+
+<template id="catTpl">
+  <svg class="cat" viewBox="0 0 120 110" aria-hidden="true">
+    <path d="M18 50 L24 6 L54 30 Z" fill="#ffd3e6" stroke="#4a2c4f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M27 40 L29 17 L45 30 Z" fill="#ff8cc6"/>
+    <path d="M102 50 L96 6 L66 30 Z" fill="#ffd3e6" stroke="#4a2c4f" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M93 40 L91 17 L75 30 Z" fill="#ff8cc6"/>
+    <ellipse cx="60" cy="64" rx="47" ry="39" fill="#ffeef6" stroke="#4a2c4f" stroke-width="3"/>
+    <g transform="translate(88 26)">
+      <path d="M0 0 L-13 -9 L-13 9 Z" fill="#ff4f9a" stroke="#4a2c4f" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M0 0 L13 -9 L13 9 Z" fill="#ff4f9a" stroke="#4a2c4f" stroke-width="2" stroke-linejoin="round"/>
+      <circle r="4" fill="#ff8cc6" stroke="#4a2c4f" stroke-width="2"/>
+    </g>
+    <ellipse cx="29" cy="76" rx="8" ry="5" fill="#ff9cc8" opacity=".75"/>
+    <ellipse cx="91" cy="76" rx="8" ry="5" fill="#ff9cc8" opacity=".75"/>
+    <g class="eyes-normal">
+      <ellipse cx="42" cy="61" rx="6" ry="7.5" fill="#4a2c4f"/>
+      <ellipse cx="78" cy="61" rx="6" ry="7.5" fill="#4a2c4f"/>
+      <circle cx="44.5" cy="58" r="2.3" fill="#fff"/>
+      <circle cx="80.5" cy="58" r="2.3" fill="#fff"/>
+    </g>
+    <g class="eyes-happy" fill="none" stroke="#4a2c4f" stroke-width="3.5" stroke-linecap="round">
+      <path d="M35 63 Q42 53 49 63"/>
+      <path d="M71 63 Q78 53 85 63"/>
+    </g>
+    <g class="eyes-sad">
+      <path d="M35 58 Q42 66 49 60" fill="none" stroke="#4a2c4f" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M71 60 Q78 66 85 58" fill="none" stroke="#4a2c4f" stroke-width="3.5" stroke-linecap="round"/>
+      <path class="tear" d="M44 65 q-5 8 0 10 q5 -2 0 -10z" fill="#7ec8ff"/>
+    </g>
+    <path d="M55 71 L65 71 L60 77 Z" fill="#ff5f9e" stroke="#4a2c4f" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M60 77 Q55 84 49 79 M60 77 Q65 84 71 79" fill="none" stroke="#4a2c4f" stroke-width="2.5" stroke-linecap="round"/>
+    <g stroke="#4a2c4f" stroke-width="2" stroke-linecap="round">
+      <path d="M8 68 L30 70"/><path d="M9 78 L30 76"/>
+      <path d="M112 68 L90 70"/><path d="M111 78 L90 76"/>
+    </g>
+  </svg>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
