@@ -9,6 +9,18 @@
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = n => String(n).padStart(2, '0');
   const nowStr = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const pickNew = a => { let v; do v = pick(a); while (a.length > 1 && v === pickNew.last); pickNew.last = v; return v; };
+  const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>"'`]+[^\s<>"'`.,;:!?)\]}]/gi;
+  const linkify = raw => {
+    raw = String(raw ?? '');
+    let out = '', last = 0;
+    for (const m of raw.matchAll(URL_RE)) {
+      const u = m[0], href = /^www\./i.test(u) ? 'https://' + u : u;
+      out += esc(raw.slice(last, m.index)) + `<a class="lnk" href="${esc(href)}" target="_blank" rel="noopener" title="Yeni sekmede aç">${esc(u)}</a>`;
+      last = m.index + u.length;
+    }
+    return out + esc(raw.slice(last));
+  };
   const center = el => { if (!el) return { x: innerWidth / 2, y: innerHeight / 2 }; const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
 
   const store = {
@@ -68,8 +80,18 @@
     basarisiz: ['💔', 'Başarısız', 'st-fail'],
     atlandi: ['🙈', 'Atlandı', 'st-skip'],
   };
-  const YAY = ['Harikasın! 💖', 'Süpersin! 🌟', 'Miyav, bu da tamam! 🐱', 'Tıkır tıkır! ✨', 'Bravo kraliçe! 👑', 'Çok iyi gidiyorsun 🌸', 'Pırıl pırıl! 💎', 'Yaşasın! 🎀', 'Şahane! 🦋', 'Bir tane daha bitti 🍓'];
-  const OOPS = ['Hata avcısı iş başında 🔍', 'İyi ki yakaladın! 🐾', 'Olsun, not alalım 📝', 'Yakalandı! 🕵️‍♀️'];
+  const YAY = ['Harikasın! 💖', 'Süpersin! 🌟', 'Miyav, bu da tamam! 🐱', 'Tıkır tıkır! ✨', 'Bravo kraliçe! 👑', 'Çok iyi gidiyorsun 🌸', 'Pırıl pırıl! 💎', 'Yaşasın! 🎀', 'Şahane! 🦋', 'Bir tane daha bitti 🍓',
+    'Helal! 👏', 'Oley! 🎉', 'Meow meow 😻', 'Mırrr mırrr 💕', 'Aferin sana! 🍬', 'Puf diye geçti ✨', 'Bug\'lar senden korkuyor 🐞', 'Tık tık, tamam! 🎀', 'Vay be! 🌈', 'Kediler gurur duyuyor 🐾',
+    'Cuk diye oturdu 🧩', 'Bu iş sende! 💅', 'Çiçek gibi! 🌷', 'Oh mis! 🍓', 'Patiler havaya! 🐾'];
+  const OOPS = ['Hata avcısı iş başında 🔍', 'İyi ki yakaladın! 🐾', 'Olsun, not alalım 📝', 'Yakalandı! 🕵️‍♀️', 'Hıh, kaçamadı! 😼', 'Bug avı başarılı 🐞', 'Kedi gözünden kaçmaz 👀'];
+  const VISITORS = [
+    ['🦋', 'Pır pır'], ['🐱', 'Miyav miyav'], ['😺', 'Meow'], ['🐈', 'Mırrr'], ['🐰', 'Hop hop'], ['🐥', 'Cik cik'], ['🐝', 'Vızzz'],
+    ['🦄', 'Pıtı pıtı'], ['🐞', 'Tıpış tıpış'], ['🐶', 'Hav hav'], ['🐹', 'Kıtır kıtır'], ['🐸', 'Vrak vrak'], ['🦊', 'Hıhı'],
+    ['🐼', 'Hımm'], ['🐧', 'Vak vak'], ['🐙', 'Blup blup'], ['🦔', 'Fıs fıs'], ['🐨', 'Uykulu uykulu'],
+  ];
+  const MOTTOS = ['devam et! 🐾', 'sen bu işi biliyorsun 💪', 'bir bug daha yakala, mama benden 🐟', 'çok iyi gidiyorsun 🌸', 'mola verme, az kaldı 🍓',
+    'harika bir testçisin 💖', 'patilerim seninle 🐾', 'bugün bug avı günü 🐞', 'su içmeyi unutma 💧', 'gülümse, test ediyorsun 😊',
+    'adım adım zirveye 🏔️', 'kahve molası hak ettin ☕', 'kraliçe testçi geçiyor 👑', 'hata mı? senden kaçamaz 👀', 'tatlı tatlı devam 🍭'];
   const FLOAT = ['💖', '🌸', '✨', '🐱', '🎀', '⭐', '🦋', '🍓', '💕', '🌷', '🐾', '🍭', '☁️', '🌈', '😻', '💗'];
 
   const SAMPLE_CSV = `senaryo,adim,baslik,ne_yapilacak,veri,beklenen,beklenmeyen,durum,kritiklik,neden,tarih
@@ -184,7 +206,7 @@ TEST EDİLECEK ÖZELLİK
   }
 
   /* ================= state ================= */
-  const S = { fileName: '', headers: [], rows: [], col: {}, delim: ',', idx: 0, handle: null, dirty: false, streak: 0, finishedShown: false, autoTimer: 0, saveTimer: 0, data: [], writing: Promise.resolve() };
+  const S = { fileName: '', headers: [], rows: [], col: {}, delim: ',', idx: 0, handle: null, dirty: false, finishedShown: false, autoTimer: 0, saveTimer: 0, data: [], writing: Promise.resolve() };
   const get = (r, f) => (S.col[f] == null ? '' : (r[S.col[f]] ?? ''));
   const set = (r, f, v) => { r[S.col[f]] = v; };
   const cur = () => S.rows[S.idx];
@@ -204,7 +226,7 @@ TEST EDİLECEK ÖZELLİK
 
   function applyDoc(doc, handle = null, idx = null) {
     Object.assign(S, doc);
-    S.handle = handle; S.dirty = false; S.streak = 0;
+    S.handle = handle; S.dirty = false;
     S.rows.forEach(r => { set(r, 'durum', normStatus(get(r, 'durum'))); set(r, 'kritiklik', normSev(get(r, 'kritiklik'))); });
     S.finishedShown = S.rows.every(r => get(r, 'durum'));
     S.idx = idx != null ? clampIdx(idx) : Math.max(0, S.rows.findIndex(r => !get(r, 'durum')));
@@ -431,8 +453,8 @@ TEST EDİLECEK ÖZELLİK
     const [ico, label, cls] = STATUS[st] || STATUS[''];
 
     const doHtml = !acts.length ? '<p class="muted">Açıklama yok</p>'
-      : acts.length === 1 ? `<p>${esc(acts[0])}</p>`
-      : `<ol class="do-list">${acts.map(a => `<li data-act="tick">${esc(a)}</li>`).join('')}</ol><div class="tap-hint">Yaptıklarına dokunup işaretleyebilirsin ✨</div>`;
+      : acts.length === 1 ? `<p>${linkify(acts[0])}</p>`
+      : `<ol class="do-list">${acts.map(a => `<li data-act="tick">${linkify(a)}</li>`).join('')}</ol><div class="tap-hint">Yaptıklarına dokunup işaretleyebilirsin ✨</div>`;
 
     const dataHtml = !S.data.length ? '' : `
       <section class="sec sec-data">
@@ -440,8 +462,7 @@ TEST EDİLECEK ÖZELLİK
         <ul class="data-list">${S.data.map((d, j) => `
           <li>${d.k ? `<span class="dk">${esc(d.k)}</span>` : ''}
             <div class="dv-row">
-              <code class="dv" data-copy="${j}" title="Kopyalamak için dokun">${esc(d.v)}</code>
-              ${/^https?:\/\//i.test(d.v) ? `<a class="open-link" href="${esc(d.v)}" target="_blank" rel="noopener" title="Yeni sekmede aç">↗️</a>` : ''}
+              <code class="dv" data-copy="${j}" title="Kopyalamak için dokun">${linkify(d.v)}</code>
               <button class="copy" data-copy="${j}">📋<span class="lbl"> Kopyala</span></button>
             </div>
           </li>`).join('')}
@@ -450,8 +471,8 @@ TEST EDİLECEK ÖZELLİK
 
     const expHtml = `
       <div class="expect-grid ${exp && unexp ? 'two' : ''}">
-        ${exp ? `<section class="sec sec-exp"><h2>💚 Beklenen sonuç</h2><p>${esc(exp)}</p></section>` : ''}
-        ${unexp ? `<section class="sec sec-unexp"><h2>🚫 Beklenmeyen (hata sayılır)</h2><p>${esc(unexp)}</p></section>` : ''}
+        ${exp ? `<section class="sec sec-exp"><h2>💚 Beklenen sonuç</h2><p>${linkify(exp)}</p></section>` : ''}
+        ${unexp ? `<section class="sec sec-unexp"><h2>🚫 Beklenmeyen (hata sayılır)</h2><p>${linkify(unexp)}</p></section>` : ''}
       </div>`;
 
     let noteHtml = '';
@@ -549,26 +570,26 @@ TEST EDİLECEK ÖZELLİK
     const at = center(btn);
 
     if (status === 'basarili') {
-      S.streak++;
       Sound.success();
       if (Math.random() < .3) setTimeout(Sound.meow, 260);
       FX.burst(at.x, at.y, { n: 48 });
       mascot('happy');
-      toast(S.streak >= 3 ? `${S.streak}'li seri! 🔥 ${pick(YAY)}` : pick(YAY), 'ok');
+      toast(pickNew(YAY), 'ok');
+      if (Math.random() < .18) setTimeout(visitor, 900);
       renderAll(0);
       if (!checkFinished() && S.idx < S.rows.length - 1) S.autoTimer = setTimeout(() => go(S.idx + 1, 1), 750);
     } else if (status === 'basarisiz') {
-      S.streak = 0;
+     
       Sound.fail();
       FX.burst(at.x, at.y, { n: 14, power: 6, emojis: ['💔', '😿', '💧', '🩹'], confetti: false });
       mascot('sad');
-      toast(pick(OOPS), 'err');
+      toast(pickNew(OOPS), 'err');
       renderAll(0);
       const card = $('.card');
       card.classList.add('shake');
       setTimeout(() => { $('.note-box')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }); }, 120);
     } else {
-      S.streak = 0;
+     
       Sound.skip();
       FX.burst(at.x, at.y, { n: 12, power: 5, emojis: ['🙈', '💨', '🌙', '☁️'], confetti: false });
       mascot('idle');
@@ -588,7 +609,7 @@ TEST EDİLECEK ÖZELLİK
   function clearAll() {
     if (!confirm('Tüm adımların sonuçları (durum, kritiklik, neden, tarih) silinsin mi?')) return;
     S.rows.forEach(r => ['durum', 'kritiklik', 'neden', 'tarih'].forEach(f => set(r, f, '')));
-    S.idx = 0; S.finishedShown = false; S.streak = 0;
+    S.idx = 0; S.finishedShown = false;
     changed(); renderAll(-1);
     toast('Tertemiz! 🧹✨');
   }
@@ -815,6 +836,35 @@ TEST EDİLECEK ÖZELLİK
     return { burst, rain };
   })();
 
+  function visitor() {
+    if (reduceMotion || document.hidden) return;
+    const [ani, snd] = pick(VISITORS);
+    const W = innerWidth, H = innerHeight;
+    const fromLeft = Math.random() < .5;
+    const y0 = rand(.2, .75) * H, y1 = rand(.2, .75) * H;
+    const x0 = fromLeft ? -90 : W + 90, x1 = fromLeft ? W + 90 : -90;
+    const moves = ['flap', 'spin', 'wobble', 'hop'];
+    const move = ani === '🦋' || ani === '🐝' ? 'flap' : pick(moves);
+    const el = document.createElement('div');
+    el.className = 'visitor';
+    el.innerHTML = `<div class="bubble" style="--bg:hsl(${rand(0, 360) | 0} 100% 93%);--bd:hsl(${rand(280, 360) | 0} 90% 75%)">${esc(snd)}, ${esc(pick(MOTTOS))}</div><span class="animal ${move}" style="font-size:${rand(40, 58) | 0}px;filter:hue-rotate(${rand(0, 360) | 0}deg) drop-shadow(0 4px 6px rgba(74,44,79,.25))">${ani}</span>`;
+    document.body.appendChild(el);
+    const pts = [0, .25, .5, .75, 1].map(t => ({ x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t + (t > 0 && t < 1 ? rand(-90, 90) : 0) }));
+    const dur = rand(8000, 12000);
+    const anim = el.animate(pts.map(p => ({ transform: `translate(${p.x}px, ${p.y}px)` })), { duration: dur, easing: 'ease-in-out' });
+    el.querySelector('.bubble').animate([{ opacity: 0, transform: 'translate(-50%, 8px) scale(.6)' }, { opacity: 0, offset: .18 }, { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: .26 }, { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: .74 }, { opacity: 0, transform: 'translate(-50%, -6px) scale(.8)', offset: .82 }, { opacity: 0 }], { duration: dur, fill: 'both' });
+    el.querySelector('.animal').onclick = e => {
+      const c = center(e.currentTarget);
+      FX.burst(c.x, c.y, { n: 16, power: 6, emojis: ['💖', '💕', '✨', ani], confetti: false });
+      Sound.chip();
+      el.querySelector('.bubble').textContent = `${snd}! ${pick(YAY)}`;
+    };
+    anim.onfinish = () => el.remove();
+  }
+  function scheduleVisitor() {
+    setTimeout(() => { visitor(); scheduleVisitor(); }, rand(25000, 55000));
+  }
+
   function floaters() {
     if (reduceMotion) return;
     const box = $('#floaters');
@@ -835,6 +885,8 @@ TEST EDİLECEK ÖZELLİK
     const tpl = $('#catTpl');
     $$('.cat-slot').forEach(slot => slot.appendChild(tpl.content.cloneNode(true)));
     floaters();
+    setTimeout(visitor, rand(8000, 14000));
+    scheduleVisitor();
     $('#btnSound').textContent = Sound.on ? '🔊' : '🔇';
     showResume();
 
@@ -881,6 +933,7 @@ TEST EDİLECEK ÖZELLİK
     $('#segs').onclick = e => { const b = e.target.closest('[data-i]'); if (b) go(+b.dataset.i); };
 
     $('#stageInner').addEventListener('click', async e => {
+      if (e.target.closest('a')) return;
       const t = e.target.closest('[data-act],[data-copy],[data-go],[data-sev]');
       if (!t) return;
       if (t.dataset.copy != null) {
