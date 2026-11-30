@@ -395,7 +395,7 @@ TEST EDİLECEK ÖZELLİK
       if (i > 0 && sc !== prev) html += `<li class="tl-sep" title="${esc(sc)}">🎀</li>`;
       prev = sc;
       const st = get(r, 'durum'), sev = get(r, 'kritiklik');
-      const no = String(get(r, 'adim') || i + 1);
+      const no = String(i + 1);
       const cls = ['tl-dot', st && 's-' + st, st === 'basarisiz' && sev && 'sev-' + sev, i === S.idx && 'cur', no.length > 2 && 'long'].filter(Boolean).join(' ');
       html += `<li><button class="${cls}" data-i="${i}" title="${esc((sc ? sc + ' · ' : '') + no + '. ' + get(r, 'baslik'))}">${esc(no)}</button></li>`;
     });
@@ -422,7 +422,8 @@ TEST EDİLECEK ÖZELLİK
     const r = cur(), i = S.idx, n = S.rows.length;
     const st = get(r, 'durum'), sev = get(r, 'kritiklik');
     const scen = get(r, 'senaryo');
-    const no = get(r, 'adim') || i + 1;
+    const no = i + 1;
+    const scenStep = get(r, 'adim');
     const title = get(r, 'baslik') || `Adım ${no}`;
     const acts = splitLines(get(r, 'ne_yapilacak'));
     const exp = get(r, 'beklenen'), unexp = get(r, 'beklenmeyen');
@@ -474,14 +475,14 @@ TEST EDİLECEK ÖZELLİK
     const peekBtn = (j, cls2, lbl) => {
       if (j < 0 || j >= n) return `<button class="${cls2} ghost-slot" tabindex="-1" aria-hidden="true"></button>`;
       const pr = S.rows[j], pst = get(pr, 'durum');
-      return `<button class="${cls2}" data-go="${j}"><small>${lbl}</small><span>${pst ? STATUS[pst][0] + ' ' : ''}${esc(get(pr, 'adim') || j + 1)}. ${esc(get(pr, 'baslik'))}</span></button>`;
+      return `<button class="${cls2}" data-go="${j}"><small>${lbl}</small><span>${pst ? STATUS[pst][0] + ' ' : ''}${j + 1}. ${esc(get(pr, 'baslik'))}</span></button>`;
     };
 
     const card = document.createElement('article');
     card.className = 'card' + (dir > 0 ? ' in-right' : dir < 0 ? ' in-left' : '');
     card.innerHTML = `
       <div class="card-top">
-        ${scen ? `<span class="scen" title="${esc(scen)}">📋 ${esc(scen)}</span>` : '<span></span>'}
+        ${scen ? `<span class="scen" title="${esc(scen)}">📋 ${esc(scen)}${scenStep ? ` · ${esc(scenStep)}. adım` : ''}</span>` : '<span></span>'}
         <span class="count">${i + 1} / ${n}</span>
       </div>
       <div class="step-head">
@@ -623,7 +624,7 @@ TEST EDİLECEK ÖZELLİK
     $('#finishStats').innerHTML = `<div class="stat p"><b>${p}</b>💚 Başarılı</div><div class="stat f"><b>${f}</b>💔 Başarısız</div><div class="stat s"><b>${s}</b>🙈 Atlandı</div>`;
     $('#finishFails').innerHTML = fails.length ? `<ul class="fail-list">${fails.map(i => {
       const r = S.rows[i], sev = get(r, 'kritiklik');
-      return `<li><button data-go="${i}">${esc(get(r, 'adim') || i + 1)}. ${esc(get(r, 'baslik'))} ${sev ? '· ' + esc(SEV_LABEL[sev] || sev) : ''}<small>${esc(get(r, 'senaryo'))}${get(r, 'neden') ? ' — ' + esc(get(r, 'neden')) : ''}</small></button></li>`;
+      return `<li><button data-go="${i}">${i + 1}. ${esc(get(r, 'baslik'))} ${sev ? '· ' + esc(SEV_LABEL[sev] || sev) : ''}<small>${esc(get(r, 'senaryo'))}${get(r, 'neden') ? ' — ' + esc(get(r, 'neden')) : ''}</small></button></li>`;
     }).join('')}</ul>` : '<p class="muted">Hiç hata yok, mükemmelsin! 👑</p>';
     $('#finish').hidden = false;
     Sound.finish();
