@@ -72,44 +72,33 @@
     neden: ['neden', 'not', 'hata_nedeni', 'reason', 'note'],
     tarih: ['tarih', 'zaman', 'test_tarihi', 'date'],
   };
-  const SEV = [['dusuk', '🌱', 'Düşük'], ['orta', '🌼', 'Orta'], ['yuksek', '🔥', 'Yüksek'], ['kritik', '🚨', 'Kritik']];
-  const SEV_LABEL = Object.fromEntries(SEV.map(([k, e, l]) => [k, `${e} ${l}`]));
+  const SEV = [['dusuk', '●', 'Düşük'], ['orta', '●', 'Orta'], ['yuksek', '●', 'Yüksek'], ['kritik', '●', 'Kritik']];
+  const SEV_LABEL = Object.fromEntries(SEV.map(([k, e, l]) => [k, l]));
   const STATUS = {
-    '': ['🤍', 'Henüz test edilmedi', 'st-none'],
-    basarili: ['💚', 'Başarılı', 'st-pass'],
-    basarisiz: ['💔', 'Başarısız', 'st-fail'],
-    atlandi: ['🙈', 'Atlandı', 'st-skip'],
+    '': ['○', 'Henüz test edilmedi', 'st-none'],
+    basarili: ['✓', 'Başarılı', 'st-pass'],
+    basarisiz: ['✕', 'Başarısız', 'st-fail'],
+    atlandi: ['⏭', 'Atlandı', 'st-skip'],
   };
-  const YAY = ['Harikasın! 💖', 'Süpersin! 🌟', 'Miyav, bu da tamam! 🐱', 'Tıkır tıkır! ✨', 'Bravo kraliçe! 👑', 'Çok iyi gidiyorsun 🌸', 'Pırıl pırıl! 💎', 'Yaşasın! 🎀', 'Şahane! 🦋', 'Bir tane daha bitti 🍓',
-    'Helal! 👏', 'Oley! 🎉', 'Meow meow 😻', 'Mırrr mırrr 💕', 'Aferin sana! 🍬', 'Puf diye geçti ✨', 'Bug\'lar senden korkuyor 🐞', 'Tık tık, tamam! 🎀', 'Vay be! 🌈', 'Kediler gurur duyuyor 🐾',
-    'Cuk diye oturdu 🧩', 'Bu iş sende! 💅', 'Çiçek gibi! 🌷', 'Oh mis! 🍓', 'Patiler havaya! 🐾'];
-  const OOPS = ['Hata avcısı iş başında 🔍', 'İyi ki yakaladın! 🐾', 'Olsun, not alalım 📝', 'Yakalandı! 🕵️‍♀️', 'Hıh, kaçamadı! 😼', 'Bug avı başarılı 🐞', 'Kedi gözünden kaçmaz 👀'];
-  const VISITORS = [
-    ['🦋', 'Pır pır'], ['🐱', 'Miyav miyav'], ['😺', 'Meow'], ['🐈', 'Mırrr'], ['🐰', 'Hop hop'], ['🐥', 'Cik cik'], ['🐝', 'Vızzz'],
-    ['🦄', 'Pıtı pıtı'], ['🐞', 'Tıpış tıpış'], ['🐶', 'Hav hav'], ['🐹', 'Kıtır kıtır'], ['🐸', 'Vrak vrak'], ['🦊', 'Hıhı'],
-    ['🐼', 'Hımm'], ['🐧', 'Vak vak'], ['🐙', 'Blup blup'], ['🦔', 'Fıs fıs'], ['🐨', 'Uykulu uykulu'],
-  ];
-  const MOTTOS = ['devam et! 🐾', 'sen bu işi biliyorsun 💪', 'bir bug daha yakala, mama benden 🐟', 'çok iyi gidiyorsun 🌸', 'mola verme, az kaldı 🍓',
-    'harika bir testçisin 💖', 'patilerim seninle 🐾', 'bugün bug avı günü 🐞', 'su içmeyi unutma 💧', 'gülümse, test ediyorsun 😊',
-    'adım adım zirveye 🏔️', 'kahve molası hak ettin ☕', 'kraliçe testçi geçiyor 👑', 'hata mı? senden kaçamaz 👀', 'tatlı tatlı devam 🍭'];
-  const FLOAT = ['💖', '🌸', '✨', '🐱', '🎀', '⭐', '🦋', '🍓', '💕', '🌷', '🐾', '🍭', '☁️', '🌈', '😻', '💗'];
+  const YAY = ['Başarılı olarak işaretlendi', 'Adım tamamlandı', 'Tamam', 'Geçti', 'Doğrulandı', 'Sıradaki adıma geçiliyor', 'İyi gidiyor', 'Kaydedildi'];
+  const OOPS = ['Başarısız olarak işaretlendi', 'Hata kaydedildi', 'Not alındı', 'Bu adım başarısız'];
 
   const SAMPLE_CSV = `senaryo,adim,baslik,ne_yapilacak,veri,beklenen,beklenmeyen,durum,kritiklik,neden,tarih
 Giriş - Başarılı,1,Giriş sayfasını aç,Tarayıcıda giriş adresine git,Adres=https://demo.ornek.com/giris,E-posta ve şifre alanları olan giriş formu açılır,Sayfa boş gelir veya hata sayfası görünür,,,,
 Giriş - Başarılı,2,Bilgileri girip giriş yap,"E-posta alanına e-postayı yaz
 Şifre alanına şifreyi yaz
-Giriş Yap butonuna tıkla",E-posta=ayse.test@ornek.com | Şifre=Pembe123!,"Ana sayfa açılır, sağ üstte ""Merhaba Ayşe"" yazar",Hata mesajı çıkar veya giriş formunda kalınır,,,,
+Giriş Yap butonuna tıkla",E-posta=kullanici@ornek.com | Şifre=Gizli123!,"Ana sayfa açılır, sağ üstte ""Merhaba Kullanıcı"" yazar",Hata mesajı çıkar veya giriş formunda kalınır,,,,
 Giriş - Başarılı,3,Çıkış yap,"Sağ üstteki profil simgesine tıkla
 Çıkış Yap seçeneğini seç",,Giriş sayfasına yönlendirilir,Oturum açık kalır veya ana sayfada kalınır,,,,
 Giriş - Hatalı şifre,1,Yanlış şifreyle giriş dene,"E-posta alanına e-postayı yaz
 Şifre alanına yanlış şifreyi yaz
-Giriş Yap butonuna tıkla",E-posta=ayse.test@ornek.com | Şifre=yanlis000,"""E-posta veya şifre hatalı"" uyarısı görünür, giriş yapılmaz",Giriş başarılı olur veya hiçbir uyarı görünmez,,,,
-Sepet,1,Ürün ara,Arama kutusuna ürün adını yaz ve Enter'a bas,Ürün=Pembe kedi kupa,"Sonuçlarda ""Pembe kedi kupa"" listelenir",Sonuç bulunamadı mesajı görünür,,,,
+Giriş Yap butonuna tıkla",E-posta=kullanici@ornek.com | Şifre=yanlis000,"""E-posta veya şifre hatalı"" uyarısı görünür, giriş yapılmaz",Giriş başarılı olur veya hiçbir uyarı görünmez,,,,
+Sepet,1,Ürün ara,Arama kutusuna ürün adını yaz ve Enter'a bas,Ürün=Kablosuz kulaklık,"Sonuçlarda ""Kablosuz kulaklık"" listelenir",Sonuç bulunamadı mesajı görünür,,,,
 Sepet,2,Sepete 2 adet ekle,"İlk ürünün Sepete Ekle butonuna tıkla
 Adet alanını 2 yap",Adet=2,Sepet simgesinde 2 yazar,Adet 1 kalır veya hata çıkar,,,,
 Sepet,3,İndirim kodu uygula,"Sepete git
 İndirim kodu alanına kodu yaz
-Uygula butonuna tıkla",Kod=KEDI10,Toplam tutardan %10 düşülür,Kod geçersiz uyarısı çıkar veya tutar değişmez,,,,
+Uygula butonuna tıkla",Kod=INDIRIM10,Toplam tutardan %10 düşülür,Kod geçersiz uyarısı çıkar veya tutar değişmez,,,,
 `;
 
   const AI_PROMPT = `Sen deneyimli bir yazılım test uzmanısın. En alttaki özellik için manuel test adımlarını CSV formatında yaz.
@@ -125,7 +114,7 @@ senaryo,adim,baslik,ne_yapilacak,veri,beklenen,beklenmeyen,durum,kritiklik,neden
    - adim: Senaryo içindeki adım numarası; her senaryoda 1'den başlar.
    - baslik: Adımın kısa ve net başlığı (en fazla 8 kelime).
    - ne_yapilacak: Testçinin yapacağı eylem, emir kipiyle (tıkla, yaz, seç). Birden fazla alt eylem varsa her birini hücre içinde ayrı satıra yaz.
-   - veri: Adımda kullanılacak test verisi. Biçim: Etiket=Değer. Birden fazla veri " | " ile ayrılır. Ör: E-posta=ayse@test.com | Şifre=Test123! . Değer kopyalanıp doğrudan yapıştırılacak; değere açıklama veya tırnak ekleme, değerin içinde | kullanma. Veri yoksa boş bırak.
+   - veri: Adımda kullanılacak test verisi. Biçim: Etiket=Değer. Birden fazla veri " | " ile ayrılır. Ör: E-posta=kullanici@ornek.com | Şifre=Test123! . Değer kopyalanıp doğrudan yapıştırılacak; değere açıklama veya tırnak ekleme, değerin içinde | kullanma. Veri yoksa boş bırak.
    - beklenen: Adım doğru çalışırsa ne görülmeli; somut ve gözle doğrulanabilir (ekrandaki metin, açılan sayfa, değişen değer).
    - beklenmeyen: Hata sayılacak durumlar (hata mesajı, yanlış sayfa, değişmeyen değer). Yoksa boş bırak.
    - durum, kritiklik, neden, tarih: BOŞ bırak; bunları testçi dolduracak.
@@ -136,7 +125,7 @@ senaryo,adim,baslik,ne_yapilacak,veri,beklenen,beklenmeyen,durum,kritiklik,neden
 Giriş - Başarılı,1,Giriş sayfasını aç,Tarayıcıda giriş adresine git,Adres=https://demo.ornek.com/giris,E-posta ve şifre alanları olan giriş formu açılır,Sayfa boş gelir veya hata sayfası görünür,,,,
 Giriş - Başarılı,2,Bilgileri girip giriş yap,"E-posta alanına e-postayı yaz
 Şifre alanına şifreyi yaz
-Giriş Yap butonuna tıkla",E-posta=ayse.test@ornek.com | Şifre=Pembe123!,"Ana sayfa açılır, sağ üstte ""Merhaba Ayşe"" yazar",Hata mesajı çıkar veya giriş formunda kalınır,,,,
+Giriş Yap butonuna tıkla",E-posta=kullanici@ornek.com | Şifre=Gizli123!,"Ana sayfa açılır, sağ üstte ""Merhaba Kullanıcı"" yazar",Hata mesajı çıkar veya giriş formunda kalınır,,,,
 
 TEST EDİLECEK ÖZELLİK
 <buraya özelliği, ekranı ve kabul kriterlerini yaz>`;
@@ -216,10 +205,10 @@ TEST EDİLECEK ÖZELLİK
     text = text.replace(/^﻿/, '').replace(/\r\n?/g, '\n');
     const delim = detectDelimiter(text);
     const all = parseCSV(text, delim).filter(r => r.some(c => c.trim() !== ''));
-    if (all.length < 2) throw new Error('Dosyada test adımı bulunamadı 😿');
+    if (all.length < 2) throw new Error('Dosyada test adımı bulunamadı');
     const headers = all[0].map(h => h.trim());
     const col = mapColumns(headers);
-    if (col.baslik == null && col.ne_yapilacak == null) throw new Error('Sütunlar tanınmadı. Menüden "CSV formatı"na bak 📝');
+    if (col.baslik == null && col.ne_yapilacak == null) throw new Error('Sütunlar tanınmadı. Menüden "CSV formatı"na bak');
     const rows = all.slice(1).map(r => { const x = r.slice(); while (x.length < headers.length) x.push(''); return x; });
     return { fileName: name, headers, rows, col, delim };
   }
@@ -253,7 +242,7 @@ TEST EDİLECEK ÖZELLİK
       try {
         const [h] = await window.showOpenFilePicker({ types: pickerTypes, multiple: false });
         await openHandle(h);
-      } catch (e) { if (e.name !== 'AbortError') toast(e.message || 'Dosya açılamadı 😿', 'err'); }
+      } catch (e) { if (e.name !== 'AbortError') toast(e.message || 'Dosya açılamadı', 'err'); }
     } else $('#fileInput').click();
   }
 
@@ -261,7 +250,7 @@ TEST EDİLECEK ÖZELLİK
     const f = await h.getFile();
     applyDoc(parseDoc(await f.text(), f.name), h);
     idb.set('handle', h);
-    toast(`${S.rows.length} adım yüklendi 🎀`, 'ok');
+    toast(`${S.rows.length} adım yüklendi`, 'ok');
     const ok = await requestWrite();
     if (ok) setSave('linked');
   }
@@ -270,7 +259,7 @@ TEST EDİLECEK ÖZELLİK
     try {
       applyDoc(parseDoc(await file.text(), file.name), null);
       idb.del('handle');
-      toast(`${S.rows.length} adım yüklendi 🎀`, 'ok');
+      toast(`${S.rows.length} adım yüklendi`, 'ok');
     } catch (e) { toast(e.message, 'err'); }
   }
 
@@ -325,20 +314,20 @@ TEST EDİLECEK ÖZELLİK
     if (!S.rows.length) return;
     clearTimeout(S.saveTimer);
     if (S.handle) {
-      if (await requestWrite() && await writeHandle()) { toast('Kaydedildi 💾✨', 'ok'); Sound.copy(); return; }
-      if (S.handle) { toast('Kaydedilemedi 😿 Tekrar dene', 'err'); return; }
+      if (await requestWrite() && await writeHandle()) { toast('Kaydedildi', 'ok'); Sound.copy(); return; }
+      if (S.handle) { toast('Kaydedilemedi, tekrar dene', 'err'); return; }
     }
     if (window.showSaveFilePicker) {
       try {
         const h = await window.showSaveFilePicker({ suggestedName: S.fileName || 'testler.csv', types: pickerTypes });
         S.handle = h; S.fileName = h.name; idb.set('handle', h); backup(); renderHeader();
-        if (await writeHandle()) { toast('Kaydedildi 💾✨ Artık otomatik kaydediyorum', 'ok'); Sound.copy(); }
+        if (await writeHandle()) { toast('Kaydedildi — artık otomatik kaydediyorum', 'ok'); Sound.copy(); }
         return;
       } catch (e) { if (e.name === 'AbortError') return; }
     }
     download(S.fileName || 'testler.csv', toCSV());
     S.dirty = false; setSave('local');
-    toast('İndirildi 📥', 'ok');
+    toast('İndirildi', 'ok');
   }
 
   function setSave(state) {
@@ -348,7 +337,7 @@ TEST EDİLECEK ÖZELLİK
       saving: ['⏳ Kaydediliyor…', ''],
       linked: ['🔗 Dosyaya bağlı', 'ok'],
       error: ['⚠️ Kaydedilemedi', 'err'],
-      local: S.dirty ? ['📥 Kaydetmeyi unutma', 'warn'] : ['🌸 Tarayıcıda yedekli', ''],
+      local: S.dirty ? ['📥 Kaydetmeyi unutma', 'warn'] : ['✓ Tarayıcıda yedekli', ''],
     };
     const [txt, cls] = map[state] || map.local;
     el.textContent = txt;
@@ -371,11 +360,11 @@ TEST EDİLECEK ÖZELLİK
             applyDoc({ fileName: f.name, headers: s.headers, rows: s.rows, delim: s.delim || ',', col: mapColumns(s.headers) }, h, s.idx);
             changed();
           } else applyDoc(parseDoc(await f.text(), f.name), h, s.idx);
-          toast('Kaldığın yerdesin 💗', 'ok');
+          toast('Kaldığın yerden devam', 'ok');
           return;
         }
       } catch (e) { console.warn(e); }
-      toast('Dosyaya erişilemedi, yedekten açtım 🌸');
+      toast('Dosyaya erişilemedi, yedekten açıldı');
     }
     fallback();
   }
@@ -406,7 +395,7 @@ TEST EDİLECEK ÖZELLİK
       return `<i class="seg ${st ? 's-' + st : ''} ${i === S.idx ? 'cur' : ''}" data-i="${i}"></i>`;
     }).join('');
     const done = p + fl + sk, n = S.rows.length;
-    $('#progressText').innerHTML = `<span>${done}/${n} tamam · %${n ? Math.round(done / n * 100) : 0}</span><span>💚 ${p} · 💔 ${fl} · 🙈 ${sk}</span>`;
+    $('#progressText').innerHTML = `<span>${done}/${n} tamam · %${n ? Math.round(done / n * 100) : 0}</span><span>✓ ${p} · ✕ ${fl} · ⏭ ${sk}</span>`;
   }
 
   function renderTimeline() {
@@ -414,7 +403,7 @@ TEST EDİLECEK ÖZELLİK
     let html = '', prev = null;
     S.rows.forEach((r, i) => {
       const sc = get(r, 'senaryo');
-      if (i > 0 && sc !== prev) html += `<li class="tl-sep" title="${esc(sc)}">🎀</li>`;
+      if (i > 0 && sc !== prev) html += `<li class="tl-sep" title="${esc(sc)}">•</li>`;
       prev = sc;
       const st = get(r, 'durum'), sev = get(r, 'kritiklik');
       const no = String(i + 1);
@@ -471,7 +460,7 @@ TEST EDİLECEK ÖZELLİK
 
     const expHtml = `
       <div class="expect-grid ${exp && unexp ? 'two' : ''}">
-        ${exp ? `<section class="sec sec-exp"><h2>💚 Beklenen sonuç</h2><p>${linkify(exp)}</p></section>` : ''}
+        ${exp ? `<section class="sec sec-exp"><h2>Beklenen sonuç</h2><p>${linkify(exp)}</p></section>` : ''}
         ${unexp ? `<section class="sec sec-unexp"><h2>🚫 Beklenmeyen (hata sayılır)</h2><p>${linkify(unexp)}</p></section>` : ''}
       </div>`;
 
@@ -479,17 +468,17 @@ TEST EDİLECEK ÖZELLİK
     if (st === 'basarisiz') {
       noteHtml = `
         <section class="note-box">
-          <h3>💔 Ne ters gitti?</h3>
+          <h3>Ne ters gitti?</h3>
           <div class="sev-row">${SEV.map(([k, e, l]) => `<button class="sev sev-${k} ${sev === k ? 'on' : ''}" data-sev="${k}"><span class="e">${e}</span>${l}</button>`).join('')}</div>
           <textarea id="reason" placeholder="Ne oldu? Ne gördün? (ör. &quot;Şifre hatalı&quot; uyarısı yerine boş sayfa açıldı)">${esc(get(r, 'neden'))}</textarea>
-          <div class="note-foot"><span class="muted">${sev ? 'Otomatik kaydediliyor 💾' : 'Kritiklik seçmeyi unutma 🌼'}</span><button class="btn primary" data-act="next">${i < n - 1 ? 'Sonraki adım ›' : 'Bitir 🎉'}</button></div>
+          <div class="note-foot"><span class="muted">${sev ? 'Otomatik kaydediliyor 💾' : 'Kritiklik seçmeyi unutma'}</span><button class="btn primary" data-act="next">${i < n - 1 ? 'Sonraki adım ›' : 'Bitir'}</button></div>
         </section>`;
     } else if (st === 'atlandi') {
       noteHtml = `
         <section class="note-box skip">
-          <h3>🙈 Neden atlandı?</h3>
+          <h3>Neden atlandı?</h3>
           <textarea id="reason" placeholder="ör. Test ortamı kapalıydı, önceki adım bloke etti…">${esc(get(r, 'neden'))}</textarea>
-          <div class="note-foot"><span class="muted">İstersen boş bırakabilirsin</span><button class="btn primary" data-act="next">${i < n - 1 ? 'Sonraki adım ›' : 'Bitir 🎉'}</button></div>
+          <div class="note-foot"><span class="muted">İstersen boş bırakabilirsin</span><button class="btn primary" data-act="next">${i < n - 1 ? 'Sonraki adım ›' : 'Bitir'}</button></div>
         </section>`;
     }
 
@@ -545,7 +534,7 @@ TEST EDİLECEK ÖZELLİK
   function go(i, dir) {
     clearTimeout(S.autoTimer);
     if (i >= S.rows.length) {
-      if (!checkFinished()) { toast('Son adımdasın 🎀 Boş adımlar için 🎯'); Sound.nav(); }
+      if (!checkFinished()) { toast('Son adımdasın — boş adımlar için ⇥'); Sound.nav(); }
       return;
     }
     if (i < 0 || i === S.idx) return;
@@ -571,17 +560,13 @@ TEST EDİLECEK ÖZELLİK
 
     if (status === 'basarili') {
       Sound.success();
-      if (Math.random() < .3) setTimeout(Sound.meow, 260);
-      FX.burst(at.x, at.y, { n: 48 });
+      FX.burst(at.x, at.y, { n: 16 });
       mascot('happy');
       toast(pickNew(YAY), 'ok');
-      if (Math.random() < .18) setTimeout(visitor, 900);
       renderAll(0);
       if (!checkFinished() && S.idx < S.rows.length - 1) S.autoTimer = setTimeout(() => go(S.idx + 1, 1), 750);
     } else if (status === 'basarisiz') {
-     
       Sound.fail();
-      FX.burst(at.x, at.y, { n: 14, power: 6, emojis: ['💔', '😿', '💧', '🩹'], confetti: false });
       mascot('sad');
       toast(pickNew(OOPS), 'err');
       renderAll(0);
@@ -589,9 +574,7 @@ TEST EDİLECEK ÖZELLİK
       card.classList.add('shake');
       setTimeout(() => { $('.note-box')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }); }, 120);
     } else {
-     
       Sound.skip();
-      FX.burst(at.x, at.y, { n: 12, power: 5, emojis: ['🙈', '💨', '🌙', '☁️'], confetti: false });
       mascot('idle');
       renderAll(0);
       setTimeout(() => { $('.note-box')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' }); }, 120);
@@ -611,7 +594,7 @@ TEST EDİLECEK ÖZELLİK
     S.rows.forEach(r => ['durum', 'kritiklik', 'neden', 'tarih'].forEach(f => set(r, f, '')));
     S.idx = 0; S.finishedShown = false;
     changed(); renderAll(-1);
-    toast('Tertemiz! 🧹✨');
+    toast('Sonuçlar temizlendi');
   }
 
   function nextEmpty() {
@@ -620,7 +603,7 @@ TEST EDİLECEK ÖZELLİK
       const j = (S.idx + k) % n;
       if (!get(S.rows[j], 'durum')) { go(j); return; }
     }
-    toast('Tüm adımlar test edildi 🎉');
+    toast('Tüm adımlar test edildi');
   }
 
   function checkFinished() {
@@ -642,15 +625,14 @@ TEST EDİLECEK ÖZELLİK
       else if (st === 'basarisiz') { f++; fails.push(i); }
       else s++;
     });
-    $('#finishStats').innerHTML = `<div class="stat p"><b>${p}</b>💚 Başarılı</div><div class="stat f"><b>${f}</b>💔 Başarısız</div><div class="stat s"><b>${s}</b>🙈 Atlandı</div>`;
+    $('#finishStats').innerHTML = `<div class="stat p"><b>${p}</b>✓ Başarılı</div><div class="stat f"><b>${f}</b>✕ Başarısız</div><div class="stat s"><b>${s}</b>⏭ Atlandı</div>`;
     $('#finishFails').innerHTML = fails.length ? `<ul class="fail-list">${fails.map(i => {
       const r = S.rows[i], sev = get(r, 'kritiklik');
       return `<li><button data-go="${i}">${i + 1}. ${esc(get(r, 'baslik'))} ${sev ? '· ' + esc(SEV_LABEL[sev] || sev) : ''}<small>${esc(get(r, 'senaryo'))}${get(r, 'neden') ? ' — ' + esc(get(r, 'neden')) : ''}</small></button></li>`;
-    }).join('')}</ul>` : '<p class="muted">Hiç hata yok, mükemmelsin! 👑</p>';
+    }).join('')}</ul>` : '<p class="muted">Hiç hata yok.</p>';
     $('#finish').hidden = false;
     Sound.finish();
-    setTimeout(Sound.meow, 900);
-    FX.rain(140);
+    FX.rain(90);
   }
 
   async function copyText(text, el) {
@@ -662,12 +644,8 @@ TEST EDİLECEK ÖZELLİK
       try { ok = document.execCommand('copy'); } catch { /* yok */ }
       ta.remove();
     }
-    if (!ok) { toast('Kopyalanamadı 😿', 'err'); return false; }
+    if (!ok) { toast('Kopyalanamadı', 'err'); return false; }
     Sound.copy();
-    if (el) {
-      const c = center(el);
-      FX.burst(c.x, c.y, { n: 12, power: 4.5, emojis: ['💕', '✨', '💖'], confetti: false });
-    }
     return true;
   }
 
@@ -760,34 +738,13 @@ TEST EDİLECEK ÖZELLİK
         [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568, 2093].forEach((f, i) => tone(f, i * .08, .5, 'triangle', .15));
         [1046.5, 1318.5, 1568].forEach(f => tone(f, .65, 1.1, 'sine', .1));
       }),
-      meow: play(() => {
-        const c = ac(); if (!c) return;
-        const t = c.currentTime;
-        const o = c.createOscillator(), f = c.createBiquadFilter(), g = c.createGain();
-        o.type = 'sawtooth';
-        o.frequency.setValueAtTime(520, t);
-        o.frequency.linearRampToValueAtTime(820, t + .12);
-        o.frequency.linearRampToValueAtTime(900, t + .26);
-        o.frequency.exponentialRampToValueAtTime(430, t + .62);
-        f.type = 'bandpass'; f.Q.value = 5;
-        f.frequency.setValueAtTime(900, t);
-        f.frequency.linearRampToValueAtTime(2300, t + .2);
-        f.frequency.linearRampToValueAtTime(1100, t + .62);
-        g.gain.setValueAtTime(.0001, t);
-        g.gain.exponentialRampToValueAtTime(.4, t + .05);
-        g.gain.setValueAtTime(.4, t + .36);
-        g.gain.exponentialRampToValueAtTime(.0001, t + .66);
-        o.connect(f).connect(g).connect(master);
-        o.start(t); o.stop(t + .7);
-      }),
     };
   })();
 
   /* ================= effects ================= */
   const FX = (() => {
     const cv = $('#fx'), cx = cv.getContext('2d');
-    const COLORS = ['#ff4f9a', '#ff8cc6', '#9d7bff', '#5bd6b0', '#ffd84d', '#7ec8ff', '#ffb3d1'];
-    const EMO = ['💖', '💕', '🐱', '⭐', '✨', '🌸', '🎀', '🦋', '😻', '🍓', '🌈'];
+    const COLORS = ['#4f6bed', '#15a06b', '#e0483d', '#e0a81e', '#64748b', '#6b86f0'];
     let parts = [], raf = 0, dpr = 1;
     const resize = () => {
       dpr = Math.min(2, devicePixelRatio || 1);
@@ -797,20 +754,18 @@ TEST EDİLECEK ÖZELLİK
     addEventListener('resize', resize); resize();
 
     const add = p => parts.push(Object.assign({ life: 1, rot: rand(0, 6.28), vr: rand(-.25, .25) }, p));
-    function burst(x, y, { n = 40, power = 9, emojis = EMO, confetti = true } = {}) {
-      if (reduceMotion) n = Math.min(n, 8);
+    function burst(x, y, { n = 40, power = 9 } = {}) {
+      if (reduceMotion) n = Math.min(n, 6);
       for (let k = 0; k < n; k++) {
-        const a = -Math.PI / 2 + rand(-1.25, 1.25), sp = power * rand(.45, 1.15);
-        const emoji = !confetti || Math.random() < .55;
-        add({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: .26, decay: rand(.009, .018), size: emoji ? rand(15, 28) : rand(7, 12), ch: emoji ? pick(emojis) : null, color: pick(COLORS) });
+        const a = -Math.PI / 2 + rand(-1.1, 1.1), sp = power * rand(.45, 1.1);
+        add({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: .28, decay: rand(.012, .022), size: rand(6, 11), ch: null, color: pick(COLORS) });
       }
       loop();
     }
     function rain(n = 120) {
-      if (reduceMotion) n = 20;
+      if (reduceMotion) n = 16;
       for (let k = 0; k < n; k++) {
-        const emoji = Math.random() < .5;
-        add({ x: rand(0, innerWidth), y: rand(-innerHeight * .6, -20), vx: rand(-1, 1), vy: rand(1.5, 4), g: .05, decay: rand(.003, .006), size: emoji ? rand(18, 34) : rand(8, 13), ch: emoji ? pick(EMO) : null, color: pick(COLORS) });
+        add({ x: rand(0, innerWidth), y: rand(-innerHeight * .6, -20), vx: rand(-1, 1), vy: rand(1.2, 3.6), g: .05, decay: rand(.003, .006), size: rand(7, 12), ch: null, color: pick(COLORS) });
       }
       loop();
     }
@@ -836,64 +791,17 @@ TEST EDİLECEK ÖZELLİK
     return { burst, rain };
   })();
 
-  function visitor() {
-    if (reduceMotion || document.hidden) return;
-    const [ani, snd] = pick(VISITORS);
-    const W = innerWidth, H = innerHeight;
-    const fromLeft = Math.random() < .5;
-    const y0 = rand(.2, .75) * H, y1 = rand(.2, .75) * H;
-    const x0 = fromLeft ? -90 : W + 90, x1 = fromLeft ? W + 90 : -90;
-    const moves = ['flap', 'spin', 'wobble', 'hop'];
-    const move = ani === '🦋' || ani === '🐝' ? 'flap' : pick(moves);
-    const el = document.createElement('div');
-    el.className = 'visitor';
-    el.innerHTML = `<div class="bubble" style="--bg:hsl(${rand(0, 360) | 0} 100% 93%);--bd:hsl(${rand(280, 360) | 0} 90% 75%)">${esc(snd)}, ${esc(pick(MOTTOS))}</div><span class="animal ${move}" style="font-size:${rand(40, 58) | 0}px;filter:hue-rotate(${rand(0, 360) | 0}deg) drop-shadow(0 4px 6px rgba(74,44,79,.25))">${ani}</span>`;
-    document.body.appendChild(el);
-    const pts = [0, .25, .5, .75, 1].map(t => ({ x: x0 + (x1 - x0) * t, y: y0 + (y1 - y0) * t + (t > 0 && t < 1 ? rand(-90, 90) : 0) }));
-    const dur = rand(8000, 12000);
-    const anim = el.animate(pts.map(p => ({ transform: `translate(${p.x}px, ${p.y}px)` })), { duration: dur, easing: 'ease-in-out' });
-    el.querySelector('.bubble').animate([{ opacity: 0, transform: 'translate(-50%, 8px) scale(.6)' }, { opacity: 0, offset: .18 }, { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: .26 }, { opacity: 1, transform: 'translate(-50%, 0) scale(1)', offset: .74 }, { opacity: 0, transform: 'translate(-50%, -6px) scale(.8)', offset: .82 }, { opacity: 0 }], { duration: dur, fill: 'both' });
-    el.querySelector('.animal').onclick = e => {
-      const c = center(e.currentTarget);
-      FX.burst(c.x, c.y, { n: 16, power: 6, emojis: ['💖', '💕', '✨', ani], confetti: false });
-      Sound.chip();
-      el.querySelector('.bubble').textContent = `${snd}! ${pick(YAY)}`;
-    };
-    anim.onfinish = () => el.remove();
-  }
-  function scheduleVisitor() {
-    setTimeout(() => { visitor(); scheduleVisitor(); }, rand(25000, 55000));
-  }
-
-  function floaters() {
-    if (reduceMotion) return;
-    const box = $('#floaters');
-    for (let k = 0; k < 18; k++) {
-      const s = document.createElement('span');
-      s.textContent = pick(FLOAT);
-      s.style.left = rand(0, 100) + '%';
-      s.style.fontSize = rand(14, 30) + 'px';
-      s.style.animationDuration = rand(18, 34) + 's';
-      s.style.animationDelay = -rand(0, 34) + 's';
-      s.style.setProperty('--sway', rand(-50, 50) + 'px');
-      box.appendChild(s);
-    }
-  }
-
   /* ================= wiring ================= */
   function init() {
     const tpl = $('#catTpl');
     $$('.cat-slot').forEach(slot => slot.appendChild(tpl.content.cloneNode(true)));
-    floaters();
-    setTimeout(visitor, rand(8000, 14000));
-    scheduleVisitor();
     $('#btnSound').textContent = Sound.on ? '🔊' : '🔇';
     showResume();
 
     $('#wOpen').onclick = openFile;
     $('#btnOpen').onclick = openFile;
     $('#wResume').onclick = resume;
-    $('#wSample').onclick = () => { applyDoc(parseDoc(SAMPLE_CSV, 'ornek.csv'), null); idb.del('handle'); toast('Örnek yüklendi 🐱 Kaydetmek için 💾', 'ok'); };
+    $('#wSample').onclick = () => { applyDoc(parseDoc(SAMPLE_CSV, 'ornek.csv'), null); idb.del('handle'); toast('Örnek yüklendi — kaydetmek için 💾', 'ok'); };
     $('#wHelp').onclick = () => openModal('#help');
     $('#btnSave').onclick = saveNow;
     $('#btnNextEmpty').onclick = nextEmpty;
@@ -905,7 +813,7 @@ TEST EDİLECEK ÖZELLİK
     $('#btnFail').onclick = e => mark('basarisiz', e.currentTarget);
     $('#btnSkip').onclick = e => mark('atlandi', e.currentTarget);
     $('#finishSave').onclick = saveNow;
-    $('#copyPrompt').onclick = async e => { if (await copyText(AI_PROMPT, e.currentTarget)) flashBtn(e.currentTarget, '✓ Kopyalandı! 💕'); };
+    $('#copyPrompt').onclick = async e => { if (await copyText(AI_PROMPT, e.currentTarget)) flashBtn(e.currentTarget, '✓ Kopyalandı'); };
     $('#dlSample').onclick = () => download('ornek.csv', SAMPLE_CSV.replace(/\n/g, '\r\n'));
 
     $('#fileInput').onchange = e => { const f = e.target.files[0]; if (f) openPlainFile(f); e.target.value = ''; };
@@ -943,8 +851,6 @@ TEST EDİLECEK ÖZELLİK
       else if (t.dataset.sev) {
         set(cur(), 'kritiklik', t.dataset.sev);
         changed(); Sound.chip();
-        const c = center(t);
-        FX.burst(c.x, c.y, { n: 8, power: 4, emojis: [t.querySelector('.e').textContent], confetti: false });
         const ta = $('#reason'); const val = ta ? ta.value : '';
         renderAll(0);
         if ($('#reason')) { $('#reason').value = val; if (!val) $('#reason').focus({ preventScroll: true }); }
@@ -953,18 +859,12 @@ TEST EDİLECEK ÖZELLİK
         if (a === 'copyall') { if (await copyText(S.data.map(d => d.k ? `${d.k}: ${d.v}` : d.v).join('\n'), t)) flashBtn(t, '✓ Kopyalandı'); }
         else if (a === 'reset') resetStatus();
         else if (a === 'next') go(S.idx + 1, 1);
-        else if (a === 'tick') { t.classList.toggle('done'); Sound.chip(); if (t.classList.contains('done')) { const c = center(t); FX.burst(c.x - t.offsetWidth / 2 + 16, c.y, { n: 5, power: 3, emojis: ['✨', '💖'], confetti: false }); } }
+        else if (a === 'tick') { t.classList.toggle('done'); Sound.chip(); }
       }
     });
 
-    $('#mascot').onclick = e => { Sound.meow(); mascot('happy'); const c = center(e.currentTarget); FX.burst(c.x, c.y - 10, { n: 14, power: 5, emojis: ['💖', '💕', '🐾', '😻'], confetti: false }); };
-    $('.welcome-cat').onclick = e => { Sound.meow(); const c = center(e.currentTarget); FX.burst(c.x, c.y, { n: 20, power: 7, emojis: ['💖', '💕', '🐾', '😻', '✨'], confetti: false }); const w = $('#welcome'); w.dataset.state = 'happy'; setTimeout(() => { w.dataset.state = ''; }, 1500); };
-
-    // tiny sparkle on any button tap
-    document.addEventListener('pointerdown', e => {
-      const b = e.target.closest('button:not(.act):not(.copy):not(.sev)');
-      if (b && !reduceMotion) FX.burst(e.clientX, e.clientY, { n: 4, power: 2.5, emojis: ['✨', '💗'], confetti: false });
-    });
+    $('#mascot').onclick = () => { Sound.chip(); mascot('happy'); };
+    $('.welcome-cat').onclick = () => { Sound.chip(); const w = $('#welcome'); w.dataset.state = 'happy'; setTimeout(() => { w.dataset.state = ''; }, 1500); };
 
     // swipe between steps
     let sx = 0, sy = 0, st = 0;

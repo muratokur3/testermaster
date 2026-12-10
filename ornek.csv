@@ -2,15 +2,15 @@ senaryo,adim,baslik,ne_yapilacak,veri,beklenen,beklenmeyen,durum,kritiklik,neden
 Giriş - Başarılı,1,Giriş sayfasını aç,Tarayıcıda giriş adresine git,Adres=https://demo.ornek.com/giris,E-posta ve şifre alanları olan giriş formu açılır,Sayfa boş gelir veya hata sayfası görünür,,,,
 Giriş - Başarılı,2,Bilgileri girip giriş yap,"E-posta alanına e-postayı yaz
 Şifre alanına şifreyi yaz
-Giriş Yap butonuna tıkla",E-posta=ayse.test@ornek.com | Şifre=Pembe123!,"Ana sayfa açılır, sağ üstte ""Merhaba Ayşe"" yazar",Hata mesajı çıkar veya giriş formunda kalınır,,,,
+Giriş Yap butonuna tıkla",E-posta=kullanici@ornek.com | Şifre=Gizli123!,"Ana sayfa açılır, sağ üstte ""Merhaba Kullanıcı"" yazar",Hata mesajı çıkar veya giriş formunda kalınır,,,,
 Giriş - Başarılı,3,Çıkış yap,"Sağ üstteki profil simgesine tıkla
 Çıkış Yap seçeneğini seç",,Giriş sayfasına yönlendirilir,Oturum açık kalır veya ana sayfada kalınır,,,,
 Giriş - Hatalı şifre,1,Yanlış şifreyle giriş dene,"E-posta alanına e-postayı yaz
 Şifre alanına yanlış şifreyi yaz
-Giriş Yap butonuna tıkla",E-posta=ayse.test@ornek.com | Şifre=yanlis000,"""E-posta veya şifre hatalı"" uyarısı görünür, giriş yapılmaz",Giriş başarılı olur veya hiçbir uyarı görünmez,,,,
-Sepet,1,Ürün ara,Arama kutusuna ürün adını yaz ve Enter'a bas,Ürün=Pembe kedi kupa,"Sonuçlarda ""Pembe kedi kupa"" listelenir",Sonuç bulunamadı mesajı görünür,,,,
+Giriş Yap butonuna tıkla",E-posta=kullanici@ornek.com | Şifre=yanlis000,"""E-posta veya şifre hatalı"" uyarısı görünür, giriş yapılmaz",Giriş başarılı olur veya hiçbir uyarı görünmez,,,,
+Sepet,1,Ürün ara,Arama kutusuna ürün adını yaz ve Enter'a bas,Ürün=Kablosuz kulaklık,"Sonuçlarda ""Kablosuz kulaklık"" listelenir",Sonuç bulunamadı mesajı görünür,,,,
 Sepet,2,Sepete 2 adet ekle,"İlk ürünün Sepete Ekle butonuna tıkla
 Adet alanını 2 yap",Adet=2,Sepet simgesinde 2 yazar,Adet 1 kalır veya hata çıkar,,,,
 Sepet,3,İndirim kodu uygula,"Sepete git
 İndirim kodu alanına kodu yaz
-Uygula butonuna tıkla",Kod=KEDI10,Toplam tutardan %10 düşülür,Kod geçersiz uyarısı çıkar veya tutar değişmez,,,,
+Uygula butonuna tıkla",Kod=INDIRIM10,Toplam tutardan %10 düşülür,Kod geçersiz uyarısı çıkar veya tutar değişmez,,,,
