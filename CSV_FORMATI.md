@@ -38,7 +38,7 @@ senaryo,adim,baslik,ne_yapilacak,veri,beklenen,beklenmeyen,durum,kritiklik,neden
    - adim: Senaryo içindeki adım numarası; her senaryoda 1'den başlar.
    - baslik: Adımın kısa ve net başlığı (en fazla 8 kelime).
    - ne_yapilacak: Testçinin yapacağı eylem, emir kipiyle (tıkla, yaz, seç). Birden fazla alt eylem varsa her birini hücre içinde ayrı satıra yaz.
-   - veri: Adımda kullanılacak test verisi. Biçim: Etiket=Değer. Birden fazla veri " | " ile ayrılır. Ör: E-posta=ayse@test.com | Şifre=Test123! . Değer kopyalanıp doğrudan yapıştırılacak; değere açıklama veya tırnak ekleme, değerin içinde | kullanma. Veri yoksa boş bırak.
+   - veri: Adımda kullanılacak test verisi. Biçim: Etiket=Değer. Birden fazla veri " | " ile ayrılır. Ör: E-posta=kullanici@ornek.com | Şifre=Test123! . Değer kopyalanıp doğrudan yapıştırılacak; değere açıklama veya tırnak ekleme, değerin içinde | kullanma. Veri yoksa boş bırak.
    - beklenen: Adım doğru çalışırsa ne görülmeli; somut ve gözle doğrulanabilir (ekrandaki metin, açılan sayfa, değişen değer).
    - beklenmeyen: Hata sayılacak durumlar (hata mesajı, yanlış sayfa, değişmeyen değer). Yoksa boş bırak.
    - durum, kritiklik, neden, tarih: BOŞ bırak; bunları testçi dolduracak.
@@ -49,7 +49,7 @@ senaryo,adim,baslik,ne_yapilacak,veri,beklenen,beklenmeyen,durum,kritiklik,neden
 Giriş - Başarılı,1,Giriş sayfasını aç,Tarayıcıda giriş adresine git,Adres=https://demo.ornek.com/giris,E-posta ve şifre alanları olan giriş formu açılır,Sayfa boş gelir veya hata sayfası görünür,,,,
 Giriş - Başarılı,2,Bilgileri girip giriş yap,"E-posta alanına e-postayı yaz
 Şifre alanına şifreyi yaz
-Giriş Yap butonuna tıkla",E-posta=ayse.test@ornek.com | Şifre=Pembe123!,"Ana sayfa açılır, sağ üstte ""Merhaba Ayşe"" yazar",Hata mesajı çıkar veya giriş formunda kalınır,,,,
+Giriş Yap butonuna tıkla",E-posta=kullanici@ornek.com | Şifre=Gizli123!,"Ana sayfa açılır, sağ üstte ""Merhaba Kullanıcı"" yazar",Hata mesajı çıkar veya giriş formunda kalınır,,,,
 
 TEST EDİLECEK ÖZELLİK
 <buraya özelliği, ekranı ve kabul kriterlerini yaz>
